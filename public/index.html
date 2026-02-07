@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Review Intel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Amazon Review Intel</h1>
+      <p class="subtitle">AI agents analyze reviews to find consumer recruitment opportunities</p>
+    </header>
+
+    <div class="input-section">
+      <div class="input-group">
+        <input
+          type="text"
+          id="urlInput"
+          placeholder="Paste an Amazon product link here..."
+          autocomplete="off"
+        >
+        <button id="analyzeBtn" onclick="startAnalysis()">Analyze</button>
+      </div>
+      <p class="hint">Example: https://www.amazon.com/dp/B0XXXXXXXXXX</p>
+    </div>
+
+    <div id="productCard" class="product-card hidden">
+      <img id="productImage" src="" alt="">
+      <div class="product-info">
+        <h2 id="productTitle"></h2>
+        <div class="product-meta">
+          <span id="productPrice" class="price"></span>
+          <span id="productRating" class="rating"></span>
+          <span id="productReviews" class="review-count"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="pipeline" class="pipeline hidden">
+      <div class="phase-tracker">
+        <div class="phase" id="phase-1">
+          <div class="phase-dot"></div>
+          <span>Scraping</span>
+        </div>
+        <div class="phase-line"></div>
+        <div class="phase" id="phase-2">
+          <div class="phase-dot"></div>
+          <span>Analysis</span>
+        </div>
+        <div class="phase-line"></div>
+        <div class="phase" id="phase-3">
+          <div class="phase-dot"></div>
+          <span>Strategy</span>
+        </div>
+        <div class="phase-line"></div>
+        <div class="phase" id="phase-4">
+          <div class="phase-dot"></div>
+          <span>Review</span>
+        </div>
+      </div>
+
+      <div id="statusLog" class="status-log">
+        <div class="log-entry">Waiting to start...</div>
+      </div>
+    </div>
+
+    <div id="results" class="results hidden">
+      <div class="tabs">
+        <button class="tab active" data-agent="productAnalyst" onclick="switchTab(this)">Product Analyst</button>
+        <button class="tab" data-agent="competitiveScout" onclick="switchTab(this)">Competitive Scout</button>
+        <button class="tab" data-agent="opportunityStrategist" onclick="switchTab(this)">Strategist</button>
+        <button class="tab devil" data-agent="devilsAdvocate" onclick="switchTab(this)">Devil's Advocate</button>
+      </div>
+      <div id="agentOutput" class="agent-output"></div>
+    </div>
+
+    <div id="errorDisplay" class="error-display hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
